@@ -1,0 +1,157 @@
+[gd_scene format=4 uid="uid://bmijgy3tiq8f7"]
+
+[ext_resource type="Script" uid="uid://6e2067yl4mk4" path="res://world/cam.gd" id="1_mnqdq"]
+[ext_resource type="TileSet" uid="uid://devvq5vw42mea" path="res://tiles.tres" id="1_ynoh1"]
+[ext_resource type="PackedScene" uid="uid://5mckeqvch6xa" path="res://tubby/tubby.tscn" id="3_rdbw4"]
+[ext_resource type="Script" uid="uid://cvtvcyprjcglo" path="res://world/plat_holder.gd" id="4_1fdia"]
+[ext_resource type="PackedScene" uid="uid://8mhghol8ad5n" path="res://plr/plr_plat.tscn" id="5_br3lg"]
+[ext_resource type="PackedScene" uid="uid://blg68r5k526wg" path="res://world/room.tscn" id="6_gpxsi"]
+[ext_resource type="PackedScene" uid="uid://cxc5uk3smg732" path="res://world/laser.tscn" id="7_rdbw4"]
+[ext_resource type="PackedScene" uid="uid://bnlvycwve0ogv" path="res://gui/in_game/overlay.tscn" id="8_br3lg"]
+[ext_resource type="PackedScene" uid="uid://b3jfqoycdwya2" path="res://gui/in_game/pause_menu.tscn" id="9_ynoh1"]
+[ext_resource type="PackedScene" uid="uid://p3luhm6uiw13" path="res://gui/in_game/win_menu.tscn" id="10_pb4yo"]
+[ext_resource type="PackedScene" uid="uid://c1tqw28yysrla" path="res://world/laser_detect.tscn" id="10_ynoh1"]
+[ext_resource type="PackedScene" uid="uid://dxjdhghhst5dm" path="res://world/win_area.tscn" id="12_k7b2w"]
+
+[node name="lv3" type="Node2D" unique_id=1286711682]
+
+[node name="TileMap" type="TileMapLayer" parent="." unique_id=428875496]
+top_level = true
+tile_map_data = PackedByteArray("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")
+tile_set = ExtResource("1_ynoh1")
+
+[node name="rooms" type="Node2D" parent="." unique_id=1154484690]
+
+[node name="room" parent="rooms" unique_id=2034595168 instance=ExtResource("6_gpxsi")]
+position = Vector2(0, -58)
+
+[node name="room2" parent="rooms" unique_id=733336412 instance=ExtResource("6_gpxsi")]
+position = Vector2(563, -58)
+
+[node name="room3" parent="rooms" unique_id=1948951742 instance=ExtResource("6_gpxsi")]
+position = Vector2(992, -58)
+
+[node name="room4" parent="rooms" unique_id=1414932688 instance=ExtResource("6_gpxsi")]
+position = Vector2(1431.845, -58)
+
+[node name="room5" parent="rooms" unique_id=2104671225 instance=ExtResource("6_gpxsi")]
+position = Vector2(1955, -58)
+
+[node name="cam" type="Camera2D" parent="." unique_id=493106439 node_paths=PackedStringArray("tubby", "rooms")]
+position = Vector2(0, -58)
+script = ExtResource("1_mnqdq")
+tubby = NodePath("../tubby")
+rooms = NodePath("../rooms")
+
+[node name="ColorRect" type="ColorRect" parent="cam" unique_id=1816079088]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -180.0
+offset_right = 326.22498
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.46317, 0.8088361, 0.99999946, 1)
+metadata/_edit_lock_ = true
+
+[node name="can_move_timer" type="Timer" parent="cam" unique_id=93075255]
+one_shot = true
+
+[node name="laser_control" type="Node2D" parent="cam" unique_id=1517113350]
+z_index = 2
+
+[node name="laser" parent="cam/laser_control" unique_id=1042507731 instance=ExtResource("7_rdbw4")]
+position = Vector2(0, -102)
+
+[node name="laser2" parent="cam/laser_control" unique_id=1630410916 instance=ExtResource("7_rdbw4")]
+position = Vector2(0, -6)
+
+[node name="laser3" parent="cam/laser_control" unique_id=1075018355 instance=ExtResource("7_rdbw4")]
+position = Vector2(0, 90)
+
+[node name="tubby" parent="." unique_id=1759665483 instance=ExtResource("3_rdbw4")]
+position = Vector2(-304, -48)
+
+[node name="plat_holder" type="Node2D" parent="." unique_id=1563013305]
+position = Vector2(0, -1)
+script = ExtResource("4_1fdia")
+
+[node name="plr_plat" parent="plat_holder" unique_id=897307814 instance=ExtResource("5_br3lg")]
+position = Vector2(-136, -15)
+state = 0
+
+[node name="plr_plat2" parent="plat_holder" unique_id=162988244 instance=ExtResource("5_br3lg")]
+position = Vector2(152, -15)
+
+[node name="plr_plat3" parent="plat_holder" unique_id=264044474 instance=ExtResource("5_br3lg")]
+position = Vector2(534, -111)
+type = "CLOUD"
+
+[node name="plr_plat4" parent="plat_holder" unique_id=456714185 instance=ExtResource("5_br3lg")]
+position = Vector2(534, -15)
+type = "CLOUD"
+
+[node name="plr_plat5" parent="plat_holder" unique_id=329785680 instance=ExtResource("5_br3lg")]
+position = Vector2(946, -15)
+type = "CLOUD"
+
+[node name="plr_plat6" parent="plat_holder" unique_id=903046923 instance=ExtResource("5_br3lg")]
+position = Vector2(1296, -15)
+
+[node name="plr_plat8" parent="plat_holder" unique_id=132280609 instance=ExtResource("5_br3lg")]
+position = Vector2(1526, 81)
+
+[node name="plr_plat9" parent="plat_holder" unique_id=1201779464 instance=ExtResource("5_br3lg")]
+position = Vector2(1984, -15)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=558105546]
+
+[node name="overlay" parent="CanvasLayer" unique_id=727818287 instance=ExtResource("8_br3lg")]
+metadata/_edit_use_anchors_ = true
+
+[node name="pause_menu" parent="CanvasLayer" unique_id=750024671 instance=ExtResource("9_ynoh1")]
+visible = false
+
+[node name="win_menu" parent="CanvasLayer" unique_id=1501229730 instance=ExtResource("10_pb4yo")]
+visible = false
+
+[node name="laser_detectors" type="Node2D" parent="." unique_id=824962100]
+
+[node name="laser_detect" parent="laser_detectors" unique_id=1263860863 node_paths=PackedStringArray("lasers") instance=ExtResource("10_ynoh1")]
+position = Vector2(-64, -64)
+lasers = [NodePath("../../cam/laser_control/laser2")]
+
+[node name="laser_detect2" parent="laser_detectors" unique_id=1656885759 node_paths=PackedStringArray("lasers") instance=ExtResource("10_ynoh1")]
+position = Vector2(368, -160)
+lasers = [NodePath("../../cam/laser_control/laser2"), NodePath("../../cam/laser_control/laser")]
+
+[node name="laser_detect3" parent="laser_detectors" unique_id=508351340 node_paths=PackedStringArray("lasers") instance=ExtResource("10_ynoh1")]
+position = Vector2(768, 40)
+lasers = [NodePath("../../cam/laser_control/laser2"), NodePath("../../cam/laser_control/laser")]
+
+[node name="laser_detect4" parent="laser_detectors" unique_id=685098120 node_paths=PackedStringArray("lasers") instance=ExtResource("10_ynoh1")]
+position = Vector2(1136, 42)
+lasers = [NodePath("../../cam/laser_control/laser")]
+
+[node name="laser_detect5" parent="laser_detectors" unique_id=402366293 node_paths=PackedStringArray("lasers") instance=ExtResource("10_ynoh1")]
+position = Vector2(1760, 40)
+lasers = [NodePath("../../cam/laser_control/laser3")]
+
+[node name="laser_detect6" parent="laser_detectors" unique_id=116783274 node_paths=PackedStringArray("lasers") instance=ExtResource("10_ynoh1")]
+position = Vector2(1936, -48)
+lasers = [NodePath("../../cam/laser_control/laser2")]
+
+[node name="laser_detect7" parent="laser_detectors" unique_id=1257686843 node_paths=PackedStringArray("lasers") instance=ExtResource("10_ynoh1")]
+position = Vector2(1712, -144)
+lasers = [NodePath("../../cam/laser_control/laser")]
+
+[node name="win_area" parent="." unique_id=2052363502 instance=ExtResource("12_k7b2w")]
+position = Vector2(1584, -160)
+lv = 3
+
+[connection signal="timeout" from="cam/can_move_timer" to="cam" method="_on_can_move_timer_timeout"]
+[connection signal="win" from="win_area" to="CanvasLayer/win_menu" method="_on_win_area_win"]

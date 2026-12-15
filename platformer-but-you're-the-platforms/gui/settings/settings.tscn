@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://yif55ihuxt75"]
+
+[ext_resource type="Script" uid="uid://dbllj4x7pvr28" path="res://gui/settings/settings.gd" id="1_bjc66"]
+
+[node name="settings" type="Control" unique_id=903370496]
+process_mode = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bjc66")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1135595173]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="sound" type="HBoxContainer" parent="VBoxContainer" unique_id=292827461]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/sound" unique_id=51066561]
+layout_mode = 2
+text = "Sound"
+
+[node name="sound_slider" type="HSlider" parent="VBoxContainer/sound" unique_id=553891530]
+custom_minimum_size = Vector2(234.23, 0)
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[connection signal="value_changed" from="VBoxContainer/sound/sound_slider" to="." method="_on_sound_slider_value_changed"]

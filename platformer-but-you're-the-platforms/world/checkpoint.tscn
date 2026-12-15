@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://ddxvokctf8ssi"]
+
+[ext_resource type="Script" uid="uid://c1jvb5mhk34hn" path="res://world/checkpoint.gd" id="1_30x1w"]
+[ext_resource type="Texture2D" uid="uid://d1ree8o26y2ml" path="res://assets/Platformer but you Platfroms.png" id="1_qqvpd"]
+[ext_resource type="AudioStream" uid="uid://b3intdc7ik61g" path="res://sfx/world/checkpoint.mp3" id="3_nj1u7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0jsi4"]
+size = Vector2(20, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4xdny"]
+atlas = ExtResource("1_qqvpd")
+region = Rect2(110, 0, 18, 32)
+
+[sub_resource type="Animation" id="Animation_nj1u7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("reached_sfx:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_30x1w"]
+resource_name = "activate"
+length = 0.26666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.26666668),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.4398229715025708, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.26666668),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.655, 1.655), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("reached_sfx:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nj1u7"]
+_data = {
+&"RESET": SubResource("Animation_nj1u7"),
+&"activate": SubResource("Animation_30x1w")
+}
+
+[node name="checkpoint" type="Area2D" unique_id=1644191677]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_30x1w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=395175202]
+shape = SubResource("RectangleShape2D_0jsi4")
+
+[node name="sprite" type="Sprite2D" parent="." unique_id=1452379223]
+texture = SubResource("AtlasTexture_4xdny")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2047852632]
+libraries/ = SubResource("AnimationLibrary_nj1u7")
+
+[node name="reached_sfx" type="AudioStreamPlayer2D" parent="." unique_id=1617345571]
+stream = ExtResource("3_nj1u7")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

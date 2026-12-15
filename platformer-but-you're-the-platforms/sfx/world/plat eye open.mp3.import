@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bf1ter3bfxewe"
+path="res://.godot/imported/plat eye open.mp3-0afe8b006cda819ae9b2d74d412aca32.mp3str"
+
+[deps]
+
+source_file="res://sfx/world/plat eye open.mp3"
+dest_files=["res://.godot/imported/plat eye open.mp3-0afe8b006cda819ae9b2d74d412aca32.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

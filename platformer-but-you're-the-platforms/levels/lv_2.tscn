@@ -1,0 +1,149 @@
+[gd_scene format=4 uid="uid://iwl2xc5k5mq4"]
+
+[ext_resource type="Script" uid="uid://6e2067yl4mk4" path="res://world/cam.gd" id="1_onhrf"]
+[ext_resource type="PackedScene" uid="uid://blg68r5k526wg" path="res://world/room.tscn" id="2_mgnsf"]
+[ext_resource type="PackedScene" uid="uid://5mckeqvch6xa" path="res://tubby/tubby.tscn" id="3_ehk6r"]
+[ext_resource type="TileSet" uid="uid://devvq5vw42mea" path="res://tiles.tres" id="4_lllou"]
+[ext_resource type="Script" uid="uid://cvtvcyprjcglo" path="res://world/plat_holder.gd" id="5_vfmkr"]
+[ext_resource type="PackedScene" uid="uid://8mhghol8ad5n" path="res://plr/plr_plat.tscn" id="6_2eml2"]
+[ext_resource type="PackedScene" uid="uid://ddxvokctf8ssi" path="res://world/checkpoint.tscn" id="7_w0rvk"]
+[ext_resource type="PackedScene" uid="uid://bnlvycwve0ogv" path="res://gui/in_game/overlay.tscn" id="8_lllou"]
+[ext_resource type="PackedScene" uid="uid://b3jfqoycdwya2" path="res://gui/in_game/pause_menu.tscn" id="9_jvljt"]
+[ext_resource type="PackedScene" uid="uid://p3luhm6uiw13" path="res://gui/in_game/win_menu.tscn" id="10_jvljt"]
+[ext_resource type="PackedScene" uid="uid://dxjdhghhst5dm" path="res://world/win_area.tscn" id="11_2h363"]
+
+[node name="lv2" type="Node2D" unique_id=1713493500]
+
+[node name="rooms" type="Node2D" parent="." unique_id=1102546035]
+
+[node name="room" parent="rooms" unique_id=2034595168 instance=ExtResource("2_mgnsf")]
+position = Vector2(0, -64)
+
+[node name="room2" parent="rooms" unique_id=308093342 instance=ExtResource("2_mgnsf")]
+position = Vector2(518, 98)
+
+[node name="room3" parent="rooms" unique_id=1750696643 instance=ExtResource("2_mgnsf")]
+position = Vector2(0, 1)
+
+[node name="room4" parent="rooms" unique_id=1624449039 instance=ExtResource("2_mgnsf")]
+position = Vector2(1074, 332)
+one_time_enter = true
+
+[node name="room5" parent="rooms" unique_id=307542138 instance=ExtResource("2_mgnsf")]
+position = Vector2(992, 635)
+
+[node name="room6" parent="rooms" unique_id=1038555181 instance=ExtResource("2_mgnsf")]
+position = Vector2(352, 758)
+
+[node name="cam" type="Camera2D" parent="." unique_id=1701779078 node_paths=PackedStringArray("rooms")]
+position = Vector2(0, -64)
+script = ExtResource("1_onhrf")
+rooms = NodePath("../rooms")
+
+[node name="ColorRect" type="ColorRect" parent="cam" unique_id=1528846273]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -180.0
+offset_right = 326.22498
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.99099237, 0.6393334, 0.7754177, 1)
+metadata/_edit_lock_ = true
+
+[node name="can_move_timer" type="Timer" parent="cam" unique_id=1429362004]
+one_shot = true
+
+[node name="tubby" parent="." unique_id=1759665483 instance=ExtResource("3_ehk6r")]
+position = Vector2(-296, -112)
+
+[node name="TileMap" type="TileMapLayer" parent="." unique_id=2089463639]
+top_level = true
+tile_map_data = PackedByteArray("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")
+tile_set = ExtResource("4_lllou")
+
+[node name="plat_holder" type="Node2D" parent="." unique_id=268272139]
+script = ExtResource("5_vfmkr")
+
+[node name="plr_plat" parent="plat_holder" unique_id=897307814 instance=ExtResource("6_2eml2")]
+position = Vector2(0, -80)
+type = "CLOUD"
+state = 0
+
+[node name="plr_plat2" parent="plat_holder" unique_id=1940472434 instance=ExtResource("6_2eml2")]
+position = Vector2(128, 96)
+type = "CLOUD"
+
+[node name="checkpoint" parent="plat_holder/plr_plat2" unique_id=1644191677 instance=ExtResource("7_w0rvk")]
+position = Vector2(0, -32)
+
+[node name="plr_plat3" parent="plat_holder" unique_id=579234066 instance=ExtResource("6_2eml2")]
+position = Vector2(456, 98)
+type = "CLOUD"
+
+[node name="plr_plat4" parent="plat_holder" unique_id=886847585 instance=ExtResource("6_2eml2")]
+position = Vector2(536, 240)
+type = "CLOUD"
+
+[node name="plr_plat5" parent="plat_holder" unique_id=1053926832 instance=ExtResource("6_2eml2")]
+position = Vector2(928, 240)
+type = "CLOUD"
+
+[node name="plr_plat6" parent="plat_holder" unique_id=1750214017 instance=ExtResource("6_2eml2")]
+position = Vector2(1024, 336)
+type = "CLOUD"
+
+[node name="plr_plat7" parent="plat_holder" unique_id=382770133 instance=ExtResource("6_2eml2")]
+position = Vector2(1056, 560)
+type = "CLOUD"
+
+[node name="plr_plat8" parent="plat_holder" unique_id=1072064751 instance=ExtResource("6_2eml2")]
+position = Vector2(768, 672)
+type = "CLOUD"
+
+[node name="plr_plat9" parent="plat_holder" unique_id=1843642713 instance=ExtResource("6_2eml2")]
+position = Vector2(480, 688)
+
+[node name="plr_plat10" parent="plat_holder" unique_id=743735058 instance=ExtResource("6_2eml2")]
+position = Vector2(192, 688)
+type = "CLOUD"
+
+[node name="plr_plat12" parent="plat_holder" unique_id=25296814 instance=ExtResource("6_2eml2")]
+position = Vector2(336, 816)
+type = "CLOUD"
+
+[node name="checks" type="Node2D" parent="." unique_id=445374831]
+
+[node name="checkpoint" parent="checks" unique_id=613039516 instance=ExtResource("7_w0rvk")]
+position = Vector2(775, 208)
+
+[node name="checkpoint2" parent="checks" unique_id=762025624 instance=ExtResource("7_w0rvk")]
+position = Vector2(1143, 528)
+
+[node name="checkpoint3" parent="checks" unique_id=1190601429 instance=ExtResource("7_w0rvk")]
+position = Vector2(1072, 752)
+
+[node name="checkpoint4" parent="checks" unique_id=1648094689 instance=ExtResource("7_w0rvk")]
+position = Vector2(584, 656)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1330830967]
+
+[node name="overlay" parent="CanvasLayer" unique_id=727818287 instance=ExtResource("8_lllou")]
+metadata/_edit_use_anchors_ = true
+
+[node name="pause_menu" parent="CanvasLayer" unique_id=750024671 instance=ExtResource("9_jvljt")]
+visible = false
+
+[node name="win_menu" parent="CanvasLayer" unique_id=1501229730 instance=ExtResource("10_jvljt")]
+visible = false
+
+[node name="win_area" parent="." unique_id=2052363502 instance=ExtResource("11_2h363")]
+position = Vector2(592, 896)
+lv = 2
+
+[connection signal="timeout" from="cam/can_move_timer" to="cam" method="_on_can_move_timer_timeout"]
+[connection signal="win" from="win_area" to="CanvasLayer/win_menu" method="_on_win_area_win"]

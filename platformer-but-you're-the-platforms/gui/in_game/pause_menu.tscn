@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://b3jfqoycdwya2"]
+
+[ext_resource type="Script" uid="uid://b0a6nuxlhnkr6" path="res://gui/in_game/pause_menu.gd" id="1_sq1ap"]
+[ext_resource type="PackedScene" uid="uid://yif55ihuxt75" path="res://gui/settings/settings.tscn" id="2_i7u6i"]
+[ext_resource type="PackedScene" uid="uid://blam27r1h8as0" path="res://gui/in_game/levels.tscn" id="3_smwhb"]
+
+[node name="pause_menu" type="Control" unique_id=750024671]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_sq1ap")
+
+[node name="backround" type="ColorRect" parent="." unique_id=1083333418]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.15294118, 0.15294118, 0.15294118, 0.48235294)
+
+[node name="options" type="VBoxContainer" parent="." unique_id=1521805032]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+
+[node name="continue" type="Button" parent="options" unique_id=892820614]
+layout_mode = 2
+text = "CONTINUE"
+
+[node name="settings" type="Button" parent="options" unique_id=1231118301]
+layout_mode = 2
+text = "SETTINGS"
+
+[node name="restart" type="Button" parent="options" unique_id=1753617634]
+layout_mode = 2
+text = "RESTART"
+
+[node name="levels" type="Button" parent="options" unique_id=1066523375]
+layout_mode = 2
+text = "LEVELS"
+
+[node name="quit" type="Button" parent="options" unique_id=507593573]
+layout_mode = 2
+text = "QUIT"
+
+[node name="settings" parent="." unique_id=903370496 instance=ExtResource("2_i7u6i")]
+visible = false
+layout_mode = 1
+
+[node name="levels" parent="." unique_id=1217584324 instance=ExtResource("3_smwhb")]
+visible = false
+layout_mode = 1
+
+[connection signal="pressed" from="options/continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="options/settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="options/restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="options/levels" to="." method="_on_levels_pressed"]
+[connection signal="pressed" from="options/quit" to="." method="_on_quit_pressed"]

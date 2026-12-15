@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://cxc5uk3smg732"]
+
+[ext_resource type="Texture2D" uid="uid://d1ree8o26y2ml" path="res://assets/Platformer but you Platfroms.png" id="1_3tyog"]
+[ext_resource type="Script" uid="uid://52hb45nhvmun" path="res://world/laser.gd" id="1_xtm3k"]
+[ext_resource type="AudioStream" uid="uid://cbudf62u1xea3" path="res://sfx/world/laser_shoot.mp3" id="3_io27o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0jsi4"]
+size = Vector2(768, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_io27o"]
+atlas = ExtResource("1_3tyog")
+region = Rect2(208, 112, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3tyog"]
+atlas = ExtResource("1_3tyog")
+region = Rect2(64, 112, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qyysy"]
+atlas = ExtResource("1_3tyog")
+region = Rect2(112, 112, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0jsi4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_io27o")
+}],
+"loop": 0,
+"name": &"fire",
+"speed": 4.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3tyog")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qyysy")
+}],
+"loop": 1,
+"name": &"flicker",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"off",
+"speed": 5.0
+}]
+
+[node name="laser" type="Area2D" unique_id=1042507731]
+collision_layer = 8
+collision_mask = 2
+monitoring = false
+script = ExtResource("1_xtm3k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1830534700]
+shape = SubResource("RectangleShape2D_0jsi4")
+debug_color = Color(0.9999998, 0, 0.10779352, 0.41960785)
+
+[node name="anim_sprite" type="AnimatedSprite2D" parent="." unique_id=1326149131]
+texture_repeat = 1
+position = Vector2(-0.4800486, 0)
+scale = Vector2(16.020002, 1)
+sprite_frames = SubResource("SpriteFrames_0jsi4")
+animation = &"off"
+autoplay = "off"
+
+[node name="fire_timer" type="Timer" parent="." unique_id=881057077]
+wait_time = 3.0
+one_shot = true
+
+[node name="off_timer" type="Timer" parent="." unique_id=1037291993]
+wait_time = 0.5
+one_shot = true
+
+[node name="fire_sfx" type="AudioStreamPlayer" parent="." unique_id=336401360]
+stream = ExtResource("3_io27o")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="fire_timer" to="." method="_on_fire_timer_timeout"]
+[connection signal="timeout" from="off_timer" to="." method="_on_off_timer_timeout"]

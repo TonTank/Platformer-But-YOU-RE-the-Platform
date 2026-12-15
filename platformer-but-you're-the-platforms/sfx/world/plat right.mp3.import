@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://pts0n3osbdbm"
+path="res://.godot/imported/plat right.mp3-df63ad9180637815e8ac77c34385f2de.mp3str"
+
+[deps]
+
+source_file="res://sfx/world/plat right.mp3"
+dest_files=["res://.godot/imported/plat right.mp3-df63ad9180637815e8ac77c34385f2de.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

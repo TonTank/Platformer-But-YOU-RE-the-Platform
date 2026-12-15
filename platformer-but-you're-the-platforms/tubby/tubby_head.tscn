@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://cv683in4voqpl"]
+
+[ext_resource type="Script" uid="uid://cryx24o8hwoup" path="res://tubby/tubby_head.gd" id="1_ujuqk"]
+[ext_resource type="Texture2D" uid="uid://d1ree8o26y2ml" path="res://assets/Platformer but you Platfroms.png" id="1_v8wgy"]
+[ext_resource type="AudioStream" uid="uid://caemqvyutyx8e" path="res://sfx/tubby/head hit.mp3" id="3_b8fot"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_v8wgy"]
+bounce = 0.4
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0jsi4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0jsi4"]
+atlas = ExtResource("1_v8wgy")
+region = Rect2(64, 0, 15, 17)
+
+[sub_resource type="Gradient" id="Gradient_v8wgy"]
+colors = PackedColorArray(0.3665946, 0.3665946, 0.36659458, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ujuqk"]
+gradient = SubResource("Gradient_v8wgy")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_v8wgy"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 155.91
+initial_velocity_max = 290.31
+scale_min = 2.0
+scale_max = 3.1999998
+color = Color(1, 0, 0, 1)
+color_initial_ramp = SubResource("GradientTexture1D_ujuqk")
+
+[node name="tubby_head" type="RigidBody2D" unique_id=96910503]
+collision_layer = 16
+collision_mask = 5
+physics_material_override = SubResource("PhysicsMaterial_v8wgy")
+contact_monitor = true
+max_contacts_reported = 8
+script = ExtResource("1_ujuqk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=651103860]
+shape = SubResource("CircleShape2D_0jsi4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1959724282]
+texture = SubResource("AtlasTexture_0jsi4")
+
+[node name="kill_part" type="GPUParticles2D" parent="." unique_id=2001858003]
+position = Vector2(0, 1)
+emitting = false
+amount = 32
+lifetime = 0.45
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_v8wgy")
+
+[node name="head_hit_sfx" type="AudioStreamPlayer2D" parent="." unique_id=1617656513]
+stream = ExtResource("3_b8fot")
+
+[node name="despawn_timer" type="Timer" parent="." unique_id=155478344]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="despawn_timer" to="." method="_on_despawn_timer_timeout"]

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://m863nlg0jdj4"
+path="res://.godot/imported/reset sfx.mp3-4825c9d155374363b39263af90cde9cf.mp3str"
+
+[deps]
+
+source_file="res://sfx/world/reset sfx.mp3"
+dest_files=["res://.godot/imported/reset sfx.mp3-4825c9d155374363b39263af90cde9cf.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

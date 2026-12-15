@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://caemqvyutyx8e"
+path="res://.godot/imported/head hit.mp3-59324e075ed011bf9a63c51e5d9aaea8.mp3str"
+
+[deps]
+
+source_file="res://sfx/tubby/head hit.mp3"
+dest_files=["res://.godot/imported/head hit.mp3-59324e075ed011bf9a63c51e5d9aaea8.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c1tqw28yysrla"]
+
+[ext_resource type="Script" uid="uid://bg5a64ny8nd2" path="res://world/laser_detect.gd" id="1_1svl3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c6jyr"]
+size = Vector2(20, 96)
+
+[node name="laser_detect" type="Area2D" unique_id=1263860863]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_1svl3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=426933573]
+shape = SubResource("RectangleShape2D_c6jyr")
+debug_color = Color(0.71663827, 0.4815308, 1.92523e-07, 0.30588236)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

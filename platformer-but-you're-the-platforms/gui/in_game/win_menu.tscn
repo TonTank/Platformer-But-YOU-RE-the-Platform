@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://p3luhm6uiw13"]
+
+[ext_resource type="Script" uid="uid://b5nrfg13yoqu5" path="res://gui/in_game/win_menu.gd" id="1_1c1x8"]
+
+[node name="win_menu" type="Control" unique_id=1501229730]
+process_mode = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1c1x8")
+
+[node name="backround" type="ColorRect" parent="." unique_id=315373240]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.15294118, 0.15294118, 0.15294118, 0.48235294)
+
+[node name="vbox" type="VBoxContainer" parent="." unique_id=1706197687]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="congrats_mar" type="MarginContainer" parent="vbox" unique_id=562523339]
+layout_mode = 2
+theme_override_constants/margin_bottom = 60
+
+[node name="congrats_label" type="Label" parent="vbox/congrats_mar" unique_id=661688625]
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+text = "CONGRATULATIONS!"
+horizontal_alignment = 1
+
+[node name="nextlevel" type="Button" parent="vbox" unique_id=1209115102]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Next Level"
+
+[node name="playagain" type="Button" parent="vbox" unique_id=1515235307]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Play Again"
+
+[connection signal="pressed" from="vbox/nextlevel" to="." method="_on_nextlevel_pressed"]
+[connection signal="pressed" from="vbox/playagain" to="." method="_on_playagain_pressed"]

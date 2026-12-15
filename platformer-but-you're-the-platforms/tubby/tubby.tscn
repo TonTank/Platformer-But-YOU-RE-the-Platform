@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://5mckeqvch6xa"]
+
+[ext_resource type="Script" uid="uid://bdm4371qluk5n" path="res://tubby/tubby.gd" id="1_iamya"]
+[ext_resource type="Texture2D" uid="uid://d1ree8o26y2ml" path="res://assets/Platformer but you Platfroms.png" id="1_ogmhc"]
+[ext_resource type="AudioStream" uid="uid://ej6a0au54v2m" path="res://sfx/tubby/jump.mp3" id="3_71x6m"]
+[ext_resource type="AudioStream" uid="uid://cd1odpesx8w20" path="res://sfx/tubby/sizzle.mp3" id="4_fpgr3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eaxs8"]
+size = Vector2(22, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ogmhc"]
+atlas = ExtResource("1_ogmhc")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iamya"]
+atlas = ExtResource("1_ogmhc")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eaxs8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ogmhc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iamya")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0jsi4"]
+
+[node name="tubby" type="CharacterBody2D" unique_id=1759665483]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_iamya")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=371582394]
+position = Vector2(0, 7)
+shape = SubResource("RectangleShape2D_eaxs8")
+
+[node name="anim" type="AnimatedSprite2D" parent="." unique_id=2020136634]
+sprite_frames = SubResource("SpriteFrames_eaxs8")
+animation = &"walk"
+autoplay = "walk"
+
+[node name="floor_rcast" type="RayCast2D" parent="." unique_id=945929544]
+position = Vector2(9, 0)
+collision_mask = 5
+
+[node name="hitbox" type="Area2D" parent="." unique_id=1422075766]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=520313147]
+position = Vector2(0, 5)
+shape = SubResource("CircleShape2D_0jsi4")
+debug_color = Color(0.9608484, 0, 0.51644325, 0.41960785)
+
+[node name="onscreen" type="VisibleOnScreenNotifier2D" parent="." unique_id=250972742]
+scale = Vector2(1.3221502, -0.9182591)
+rect = Rect2(-11.345155, -18.513294, 22.69031, 37.02659)
+
+[node name="jump_sfx" type="AudioStreamPlayer2D" parent="." unique_id=2145033206]
+stream = ExtResource("3_71x6m")
+
+[node name="sizzle_sxf" type="AudioStreamPlayer2D" parent="." unique_id=1775811878]
+stream = ExtResource("4_fpgr3")
+
+[connection signal="body_entered" from="hitbox" to="." method="_on_hitbox_body_entered"]
+[connection signal="screen_exited" from="onscreen" to="." method="_on_onscreen_screen_exited"]
